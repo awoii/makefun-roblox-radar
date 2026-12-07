@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starlight Surveyor — Chart the Ember Reach</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<canvas id="world" aria-label="Starlight Surveyor: pilot a survey ship across the Ember Reach, scan planets and chart what you find"></canvas>
+
+<!-- Top instrument bar: fuel, chart data, hull, sol, chart progress -->
+<header id="hud" aria-label="Ship instruments">
+  <div class="hud-brand">STARLIGHT SURVEYOR <span>· EMBER REACH</span></div>
+  <div class="hud-gauges">
+    <div class="gauge"><label>Fuel</label><div class="bar"><div id="fuelFill" class="fill fuel"></div></div><b id="fuelText">100</b></div>
+    <div class="gauge"><label>Chart data</label><div class="bar"><div id="dataFill" class="fill data"></div></div><b id="dataText">0</b></div>
+    <div class="gauge"><label>Hull</label><div class="bar"><div id="hullFill" class="fill hull"></div></div><b id="hullText">100</b></div>
+    <div class="gauge sol"><label>Sol</label><b id="solText">1</b><span id="solClock">06:00</span></div>
+    <div class="gauge"><label>Charted</label><b id="chartText">0 / 10</b></div>
+  </div>
+</header>
+
+<!-- Discovery log: what the survey has found -->
+<aside id="logPanel" aria-label="Discovery log">
+  <h2>Discovery log</h2>
+  <ol id="discoveryLog"></ol>
+  <p id="logEmpty">No discoveries yet. Fly close to a world and press E to scan it.</p>
+</aside>
+
+<!-- Star chart minimap -->
+<div id="mapWrap" aria-label="Star chart">
+  <canvas id="minimap" width="220" height="160"></canvas>
+  <div class="map-caption">STAR CHART — EMBER REACH</div>
+</div>
+
+<!-- Selected body card -->
+<div id="bodyCard" hidden>
+  <h3 id="bodyName">—</h3>
+  <p id="bodyKind">—</p>
+  <p id="bodyBlurb">—</p>
+  <p id="bodyStatus">—</p>
+</div>
+
+<!-- Scan progress ring label -->
+<div id="scanLabel" hidden>SCANNING… <b id="scanPct">0%</b></div>
+
+<!-- Controls hint -->
+<footer id="hint">WASD / arrows — thrust &nbsp;·&nbsp; Space — brake &nbsp;·&nbsp; Click — set course / select world &nbsp;·&nbsp; E — scan &nbsp;·&nbsp; P — pause &nbsp;·&nbsp; M — sound</footer>
+
+<!-- Title / briefing overlay -->
+<div id="titleScreen" class="overlay">
+  <div class="panel">
+    <p class="kicker">MAKE.FUN · A SURVEY IN TEN WORLDS</p>
+    <h1>Starlight Surveyor</h1>
+    <p class="sub">Chart the Ember Reach</p>
+    <p class="brief">You are the surveyor of the little ship <b>Kestrel</b>. Ten worlds and wonders
+    circle the ember star, and none of them is on any chart yet. You have <b>12 sols</b> of fuel
+    and patience. Fly out, scan what you find, and bring the chart home — every discovery
+    writes itself into your log, and every burn of the engine spends fuel you cannot get back
+    except at Harborlight Station.</p>
+    <ul class="goals">
+      <li>Scan all <b>10 sites</b> to complete the chart</li>
+      <li>Deep-scan anomalies for <b>relics</b> — worth 50 data each</li>
+      <li>Mind the asteroid belt: speed through it scars the hull</li>
+    </ul>
+    <button id="launchBtn" type="button">Launch the Kestrel</button>
+    <p class="keys">WASD / arrows thrust · Space brake · Click to set a course · E scan near a world</p>
+  </div>
+</div>
+
+<!-- Mission complete / stranded overlay -->
+<div id="endScreen" class="overlay" hidden>
+  <div class="panel">
+    <p class="kicker" id="endKicker">CHART COMPLETE</p>
+    <h1 id="endTitle">The Ember Reach is charted</h1>
+    <p class="brief" id="endText">—</p>
+    <dl id="endStats"></dl>
+    <button id="againBtn" type="button">Fly it again</button>
+  </div>
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
